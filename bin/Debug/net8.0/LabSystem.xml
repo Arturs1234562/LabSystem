@@ -1,0 +1,108 @@
+<?xml version="1.0"?>
+<doc>
+    <assembly>
+        <name>LabSystem</name>
+    </assembly>
+    <members>
+        <member name="M:LabSystem.Controllers.AuthController.Login(LabSystem.Controllers.LoginModel)">
+            <summary>
+            Šī funkcija apstrādā lietotāja pieteikšanos. Saņem LoginModel objektu, kas satur lietotāja e-pastu un paroli. Pārbauda, vai šie dati atbilst kādam lietotājam datubāzē (ignorējot lielos/mazos burtus e-pastā). Ja dati ir pareizi vai ja tas ir admins ar iepriekš noteiktu e-pastu un paroli, izveido JWT tokenu, kurā iekļauj lietotāja lomu (Admin vai User). Pēc tam atgriež tokenu un lietotāja vārdu klientam. Ja dati nav pareizi, atgriež Unauthorized statusu ar ziņojumu.
+            </summary>
+            <param name="model"></param>
+            <returns></returns>
+        </member>
+        <member name="M:LabSystem.Controllers.CategoriesController.GetCategories">
+            <summary>
+            Šī funkcija atgriež visu kategoriju sarakstu no datubāzes. Katra kategorija satur informāciju par tās nosaukumu un saistītajām iekārtām.
+            </summary>
+            <returns></returns>
+        </member>
+        <member name="M:LabSystem.Controllers.CategoriesController.PostCategory(LabSystem.Models.Category)">
+            <summary>
+            Šī funkcija pievieno jaunu kategoriju datubāzei. Saņem Category objektu, kas satur kategorijas nosaukumu un saistītās iekārtas (ja tādas ir). Pēc veiksmīgas pievienošanas atgriež pievienoto kategoriju. (Tikai administratoriem)
+            </summary>
+            <param name="category"></param>
+            <returns></returns>
+        </member>
+        <member name="M:LabSystem.Controllers.CategoriesController.DeleteCategory(System.Int32)">
+            <summary>
+            Izdzēš kategoriju pēc tās ID numura. (Tikai administratoriem)
+            </summary>
+        </member>
+        <member name="M:LabSystem.Controllers.CategoriesController.PutCategory(System.Int32,LabSystem.Models.Category)">
+            <summary>
+            Atjaunina esošu kategoriju. (Tikai administratoriem)
+            </summary>
+        </member>
+        <member name="M:LabSystem.Controllers.EquipmentsController.GetEquipments">
+            <summary>
+            Šī funkcija atgriež visu iekārtu sarakstu no datubāzes, iekļaujot katras iekārtas kategoriju. Katra iekārta satur informāciju par tās nosaukumu, pieejamību un saistīto kategoriju.
+            </summary>
+            <returns></returns>
+        </member>
+        <member name="M:LabSystem.Controllers.EquipmentsController.PostEquipment(LabSystem.Models.Equipment)">
+            <summary>
+            Šī funkcija pievieno jaunu iekārtu datubāzei. Saņem Equipment objektu, kas satur iekārtas nosaukumu, pieejamības statusu un saistīto kategoriju (ja tāda ir). Pēc veiksmīgas pievienošanas atgriež pievienoto iekārtu. (Tikai administratoriem)
+            </summary>
+            <param name="equipment"></param>
+            <returns></returns>
+        </member>
+        <member name="M:LabSystem.Controllers.EquipmentsController.DeleteEquipment(System.Int32)">
+            <summary>
+            Izdzēš iekārtu pēc tās ID numura. (Tikai administratoriem)
+            </summary>
+        </member>
+        <member name="M:LabSystem.Controllers.EquipmentsController.PutEquipment(System.Int32,LabSystem.Models.Equipment)">
+            <summary>
+            Atjaunina informāciju par esošu iekārtu. (Tikai administratoriem)
+            </summary>
+        </member>
+        <member name="M:LabSystem.Controllers.LoansController.GetLoans">
+            <summary>
+            Parāda visus aktīvos aizdevumus. Dati ir projicēti, lai nerādītu sensitīvu informāciju.
+            </summary>
+        </member>
+        <member name="M:LabSystem.Controllers.LoansController.BorrowEquipment(System.Int32)">
+            <summary>
+            Iekārtas iznomāšana. Automātiski piesaista ielogotajam lietotājam.
+            </summary>
+        </member>
+        <member name="M:LabSystem.Controllers.LoansController.ReturnEquipment(System.Int32)">
+            <summary>
+            Iekārtas atgriešana. Pārbauda, vai ielogotais lietotājs ir tas, kurš iznomāja iekārtu, vai arī vai viņam ir admin tiesības.
+            </summary>
+        </member>
+        <member name="T:LabSystem.Controllers.UsersController">
+            <summary>
+            Šis kontrolieris pārvalda lietotājus. Tas ļauj skatīt visu lietotāju sarakstu un pievienot jaunus lietotājus. Tomērtagad viss kontrolieris ir aizslēgts tikai adminiem, kas nozīmē, ka tikai sistēmas administratori var piekļūt šīm funkcijām. Šī ir svarīgi, jo mēs nevēlamies, lai parastie lietotāji varētu redzēt vai pievienot citus lietotājus sistēmā. (Tikai administratoriem)
+            </summary>   
+        </member>
+        <member name="M:LabSystem.Controllers.UsersController.GetUsers">
+            <summary>
+            Atgriež visu lietotāju sarakstu.
+            </summary>
+        </member>
+        <member name="M:LabSystem.Controllers.UsersController.PostUser(LabSystem.Models.User)">
+            <summary>
+            Pievieno jaunu lietotāju. (Tikai administratoriem)
+            </summary>
+        </member>
+        <member name="M:LabSystem.Controllers.UsersController.DeleteUser(System.Int32)">
+            <summary>
+            Izdzēš lietotāju. (Tikai administratoriem)
+            </summary>
+        </member>
+        <member name="T:LabSystem.Migrations.InitialCreate">
+            <inheritdoc />
+        </member>
+        <member name="M:LabSystem.Migrations.InitialCreate.Up(Microsoft.EntityFrameworkCore.Migrations.MigrationBuilder)">
+            <inheritdoc />
+        </member>
+        <member name="M:LabSystem.Migrations.InitialCreate.Down(Microsoft.EntityFrameworkCore.Migrations.MigrationBuilder)">
+            <inheritdoc />
+        </member>
+        <member name="M:LabSystem.Migrations.InitialCreate.BuildTargetModel(Microsoft.EntityFrameworkCore.ModelBuilder)">
+            <inheritdoc />
+        </member>
+    </members>
+</doc>
